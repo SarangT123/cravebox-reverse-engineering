@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendek Inventory Dashboard</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 25px;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #202938;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h1 { margin-top: 0; }
+
+    .panel {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px #0000000a;
+    }
+
+    input, button {
+      padding: 12px;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #ccd2dc;
+      margin: 8px 0 12px;
+    }
+
+    button {
+      background: #1769e0;
+      color: white;
+      border: 0;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .6; }
+
+    #status {
+      margin-top: 12px;
+      color: #555;
+      overflow-wrap: anywhere;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .stat {
+      background: #f7f9fc;
+      padding: 16px;
+      border-radius: 9px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      margin-top: 8px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 600px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    th { background: #f7f9fc; }
+
+    img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>Vendek Inventory</h1>
+  <p>Machine inventory dashboard</p>
+
+  <div class="panel">
+    <h3>Load Machine Inventory</h3>
+
+    <label for="qrCode">Machine QR Code</label>
+    <input id="qrCode" placeholder="Enter machine QR code">
+
+    <button id="loadButton">Load Inventory</button>
+    <div id="status">Enter a machine QR code to begin.</div>
+  </div>
+
+  <div class="panel">
+    <h3>Inventory Summary</h3>
+    <div class="stats">
+      <div class="stat">
+        Total coil records
+        <strong id="coilCount">0</strong>
+      </div>
+      <div class="stat">
+        Unique products
+        <strong id="productCount">0</strong>
+      </div>
+      <div class="stat">
+        Total available stock
+        <strong id="stockCount">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Products</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Product</th>
+            <th>Product ID</th>
+            <th>Price</th>
+            <th>Available Stock</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryTable">
+          <tr>
+            <td colspan="5">No inventory loaded.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+  import {
+    getFirestore,
+    collection,
+    getDocs
+  } from
+    "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBWIWqX7awHz04K28K91e9mp2jTN3IDzzU",
+    authDomain: "vendekinproduction.firebaseapp.com",
+    databaseURL: "https://vendekinproduction.firebaseio.com",
+    projectId: "vendekinproduction",
+    storageBucket: "vendekinproduction.appspot.com",
+    messagingSenderId: "263802963567",
+    appId: "1:263802963567:web:8bcda656b6a3510e49af9a",
+    measurementId: "G-RBC1PM8Y15"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const status = document.getElementById("status");
+  const button = document.getElementById("loadButton");
+
+  // Read-only inventory loader
+  async function loadInventory() {
+    const qrCode = document.getElementById("qrCode").value.trim();
+
+    if (!qrCode) {
+      status.textContent = "Please enter a machine QR code.";
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Connecting to Firebase...";
+
+    try {
+      const coilsRef = collection(db, "qrcodes", qrCode, "coils");
+      const snapshot = await getDocs(coilsRef);
+
+      const coils = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      // Vendek bundle uses these logical inventory fields.
+      // Verify their actual Firestore key names before relying on totals.
+      const products = new Map();
+
+      for (const coil of coils) {
+        const id = coil.product_id;
+
+        if (!id) continue;
+
+        if (!products.has(id)) {
+          products.set(id, {
+            id,
+            name: coil.product_name || "Unnamed product",
+            price: coil.product_price ?? "",
+            image: coil.image_url || "",
+            stock: 0
+          });
+        }
+
+        products.get(id).stock +=
+          Number(coil.remaining_capacity) || 0;
+      }
+
+      const productList = [...products.values()];
+
+      document.getElementById("coilCount").textContent =
+        coils.length;
+
+      document.getElementById("productCount").textContent =
+        productList.length;
+
+      document.getElementById("stockCount").textContent =
+        productList.reduce((sum, p) => sum + p.stock, 0);
+
+      const table = document.getElementById("inventoryTable");
+      table.replaceChildren();
+
+      if (productList.length === 0) {
+        table.innerHTML =
+          '<tr><td colspan="5">No matching products found. Check the field names and machine data.</td></tr>';
+      }
+
+      for (const product of productList) {
+        const row = document.createElement("tr");
+
+        const imageCell = document.createElement("td");
+        if (product.image) {
+          const image = document.createElement("img");
+          image.src = product.image;
+          image.alt = "";
+          imageCell.appendChild(image);
+        }
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = product.name;
+
+        const idCell = document.createElement("td");
+        idCell.textContent = product.id;
+
+        const priceCell = document.createElement("td");
+        priceCell.textContent = product.price;
+
+        const stockCell = document.createElement("td");
+        stockCell.textContent = product.stock;
+
+        row.append(
+          imageCell, nameCell, idCell, priceCell, stockCell
+        );
+
+        table.appendChild(row);
+      }
+
+      status.textContent =
+        `Loaded ${coils.length} coil records successfully.`;
+
+    } catch (error) {
+      console.error(error);
+
+      status.textContent =
+        "Unable to load inventory: " + error.code +
+        " — " + error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  button.addEventListener("click", loadInventory);
+</script>
+</body>
+</html>

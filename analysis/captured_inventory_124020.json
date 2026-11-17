@@ -1,0 +1,157 @@
+{
+  "machineNumber": "124020",
+  "capturedAt": "2026-11-18",
+  "source": "Authenticated Vendekin website session",
+  "items": [
+    {
+      "name": "Snickers Berry Whip 75",
+      "price": 75,
+      "stock": 11,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FSnickers-Berry-Whip-Creamy-Peanut-Chocolate-Bar_bHbTh_200x200.jpg?alt=media&token=f30551d6-693b-49cc-8fa5-3d796d539dd2"
+    },
+    {
+      "name": "The Drill Bite - Coffee Cocoa (60)",
+      "price": 60,
+      "stock": 9,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FThe_dril_Bite_Coffee_tAEAg_200x200.jpg?alt=media&token=f322c5ee-7fdd-4aa2-990c-61b01d84c975"
+    },
+    {
+      "name": "Mogu Mogu Pink Guava 75",
+      "price": 75,
+      "stock": 7,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2F1000900742_jSmXy_200x200.jpg?alt=media&token=d2f060c7-59ba-4406-bf28-dfc2c6b86e75"
+    },
+    {
+      "name": "Geks Tender Coconut Water 60",
+      "price": 60,
+      "stock": 6,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2F200ml-tender-coconut-water_G3zx1_200x200.png?alt=media&token=3d55c938-5447-4a3a-9858-82ecc77ad232"
+    },
+    {
+      "name": "NBO Roasted Cashew Hot&Spicy 60",
+      "price": 60,
+      "stock": 6,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FWhatsApp_Image_2026-06-30_at_10.40.40_AM_awHdf_200x200.jpeg?alt=media&token=c65e8580-bb5f-4710-a0c0-a427b5560027"
+    },
+    {
+      "name": "Geks Anaar Juice 50",
+      "price": 50,
+      "stock": 5,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FScreenshot_2026-10-07_174647_vMOXE_200x200.png?alt=media&token=b54a01a6-fa85-4c51-996b-4205f37fc7a0"
+    },
+    {
+      "name": "Wholy Fudgy Cake Mocha Chocolate 35",
+      "price": 35,
+      "stock": 5,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2F40339777_3-wholy-mocha-chocolate-fudgy-cakes_gEHjJ_200x200.webp?alt=media&token=399c8d84-0cb0-4b4b-86e4-a935a9c5fb0e"
+    },
+    {
+      "name": "Geks Mosambi Juice 50",
+      "price": 50,
+      "stock": 4,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FScreenshot_2026-10-07_173745_ubKNP_200x200.png?alt=media&token=89f80ce9-9fa8-4ea5-9594-ba1f2695b55f"
+    },
+    {
+      "name": "STORIA POMEGRANATE JUICE (40)",
+      "price": 40,
+      "stock": 4,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FSTORIA_POMEGRANATE_JUICE_180_ML_H8rtZ_200x200.webp?alt=media&token=c2c33499-9f9b-4ca1-9214-45e6955c338b"
+    },
+    {
+      "name": "Storia Coconut water",
+      "price": 40,
+      "stock": 4,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2F1000659589_YgZGC_200x200.jpg?alt=media&token=9f4b691b-15ec-40a9-9a14-b1ecb44f28ae"
+    },
+    {
+      "name": "NBO Roasted Cashew Green Chilli 60",
+      "price": 60,
+      "stock": 4,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FWhatsApp_Image_2026-06-30_at_10.40.41_AM_Ht05I_200x200.jpeg?alt=media&token=dc301de4-bf3d-4588-9510-dbd85c23c89d"
+    },
+    {
+      "name": "Mogu Mogu Apple 75",
+      "price": 75,
+      "stock": 3,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2F1000900742_jSmXy_200x200.jpg?alt=media&token=d2f060c7-59ba-4406-bf28-dfc2c6b86e75"
+    },
+    {
+      "name": "Moi Soi Popping Boba Passion Fruit 150",
+      "price": 150,
+      "stock": 3,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2Frc-upload-1776407894015-293_Uqw5f_200x200.webp?alt=media&token=a64fb389-339a-4711-8e81-1644201fdecc"
+    },
+    {
+      "name": "Geks Mixedfruit Juice 50",
+      "price": 50,
+      "stock": 3,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FScreenshot_2026-10-07_175851_2dmrz_200x200.png?alt=media&token=365ea8d9-f0b2-48d3-8529-c1de1767b23c"
+    },
+    {
+      "name": "Creambell Pista Milkshake 30",
+      "price": 30,
+      "stock": 3,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FWhatsApp_Image_2026-05-19_at_2.23.51_PM_8BwCG_200x200.jpeg?alt=media&token=8c2e7961-75c8-4b4e-b5d3-78debfcad404"
+    },
+    {
+      "name": "Geks mosambi",
+      "price": 30,
+      "stock": 3,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FScreenshot_2026-10-07_173745_ubKNP_200x200.png?alt=media&token=89f80ce9-9fa8-4ea5-9594-ba1f2695b55f"
+    },
+    {
+      "name": "Mom Daily Health Mix 35",
+      "price": 35,
+      "stock": 3,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2Fdownload_(15)_asGQ9_200x200.jpg?alt=media&token=45569923-cb01-4e3d-a039-015cde207cb2"
+    },
+    {
+      "name": "Creambell Kesar Badam Milkshake 30",
+      "price": 30,
+      "stock": 2,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2Fimages_-_2026-08-24T104723.930_tSZRV_200x200.jpg?alt=media&token=7dc9f213-ba11-498a-9ac4-d33cd9f75dda"
+    },
+    {
+      "name": "Geks Litchi Juice 50",
+      "price": 50,
+      "stock": 2,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FScreenshot_2026-10-07_174329_ECxK8_200x200.png?alt=media&token=90bee040-57c9-45a0-af49-b0426773fdab"
+    },
+    {
+      "name": "Geks Mixedfruit Juice 30",
+      "price": 30,
+      "stock": 2,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2Fimages_-_2026-07-14T180907.623_j9z1K_200x200.jpg?alt=media&token=c42f48e3-66e2-4c1b-931a-449468176f2e"
+    },
+    {
+      "name": "Cream Bell Vanilla Milkshake 30",
+      "price": 30,
+      "stock": 2,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2Fcreambell_VA_5cPFA_200x200.jpg?alt=media&token=a4897dc9-a8b2-4483-a856-6129ab03f52b"
+    },
+    {
+      "name": "Alpha 8 Orange 30",
+      "price": 30,
+      "stock": 2,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2F2400-orange-juice-12x200ml-natural-energizer-immunity-booster-original-imahfcxfuj7jjpfd.jpeg_wJzeK_200x200.webp?alt=media&token=e171b70a-244b-43d0-8573-fb88b4a92c63"
+    },
+    {
+      "name": "Cadbury Diary Milk Silk Hazelnut 100",
+      "price": 100,
+      "stock": 2,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2FScreenshot_2025-07-01_192955_6AGy5_200x200.png?alt=media&token=d433c667-78de-4237-883b-24d5eee9ce83"
+    },
+    {
+      "name": "Mogu Mogu Grape 75",
+      "price": 75,
+      "stock": 1,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2Fgrape_yI62v_200x200.png?alt=media&token=eed7affa-53ee-4909-a321-6489b95efb7d"
+    },
+    {
+      "name": "CreamBell Butterscotch Maxxum",
+      "price": 30,
+      "stock": 1,
+      "image": "https://firebasestorage.googleapis.com/v0/b/vendekinproduction.appspot.com/o/products%2Fthumbs%2F262583_qHA4L_200x200.jpg?alt=media&token=caadabd8-31f2-4436-aa8d-95a7e951973c"
+    }
+  ]
+}

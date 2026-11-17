@@ -1,0 +1,36 @@
+:root { --ink:#17231f; --muted:#75807b; --cream:#f8f7f1; --green:#245c47; --lime:#c8f05a; --line:#dfe4dc; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--cream); font-family:"DM Sans", sans-serif; }
+.page-shell { max-width:1180px; min-height:100vh; margin:auto; padding:28px 42px 25px; display:flex; flex-direction:column; }
+.topbar { display:flex; justify-content:space-between; align-items:center; }
+.brand { color:var(--ink); display:flex; gap:9px; align-items:center; font:700 23px "Space Grotesk",sans-serif; letter-spacing:-1px; text-decoration:none; }
+.brand > span:last-child span { color:#82a72b; }
+.brand-mark { width:32px; height:32px; border-radius:10px 10px 10px 3px; display:grid; place-items:center; color:var(--green); background:var(--lime); font-size:19px; }
+.status-pill { color:var(--muted); font-size:12px; font-weight:600; background:#fff; border:1px solid var(--line); padding:9px 13px; border-radius:99px; }
+.status-pill i { width:7px; height:7px; display:inline-block; margin-right:7px; background:#65b83b; border-radius:50%; }
+.hero { flex:1; min-height:555px; display:grid; grid-template-columns:1fr .8fr; align-items:center; gap:45px; }
+.eyebrow { color:#70972c; font-size:11px; font-weight:700; letter-spacing:2px; margin:0 0 17px; }
+h1,h2 { font-family:"Space Grotesk",sans-serif; letter-spacing:-2.5px; line-height:.98; margin:0; }
+h1 { font-size:clamp(47px,6vw,76px); }
+h1 em { color:var(--green); font-style:normal; }
+.hero-text { max-width:420px; color:var(--muted); font-size:16px; line-height:1.55; margin:25px 0 31px; }
+.machine-form { max-width:550px; }
+.machine-form label { display:block; font-size:12px; font-weight:700; margin-bottom:9px; }
+.input-row { display:flex; gap:9px; }
+.input-wrap { flex:1; position:relative; }
+.input-icon { position:absolute; top:14px; left:16px; color:#8b9890; font-weight:700; }
+input { width:100%; height:49px; border:1px solid #d5ddd3; border-radius:12px; outline:0; padding:0 15px 0 36px; background:#fff; color:var(--ink); font:600 16px "DM Sans",sans-serif; letter-spacing:2px; transition:.2s; }
+input:focus { border-color:#81a848; box-shadow:0 0 0 4px #dff0b2; }
+button { border:0; border-radius:12px; padding:0 16px 0 19px; display:flex; align-items:center; gap:25px; color:#fff; background:var(--green); cursor:pointer; font:700 13px "DM Sans",sans-serif; transition:.2s; } button:disabled { cursor:wait; opacity:.7; }
+button:hover { background:#173f30; transform:translateY(-1px); } button strong { color:var(--lime); font-size:22px; font-weight:400; }
+.form-help,.form-error { color:var(--muted); font-size:11px; margin:9px 0 0 2px; }.form-error { color:#bb4c42; min-height:15px; }
+.machine-illustration { height:425px; position:relative; display:grid; place-items:center; }.machine-glow { position:absolute; width:350px; height:350px; border-radius:50%; background:#e9f4c9; filter:blur(1px); }
+.vending-machine { z-index:1; width:225px; height:365px; padding:13px; border:7px solid #2e4a3e; border-radius:23px 23px 12px 12px; background:#a9c577; box-shadow:18px 22px 0 #dce8bd, 0 28px 32px #9cae8c66; transform:rotate(3deg); }
+.machine-top { height:36px; display:flex; justify-content:space-between; align-items:center; padding:0 7px; color:#294739; font:700 13px "Space Grotesk"; }.machine-top b { color:#e7f2c5; font-size:12px; }
+.machine-window { height:205px; padding:15px 8px 0; border:5px solid #365d4d; border-radius:12px; overflow:hidden; background:#d0e7bb; }.shelf { height:61px; border-bottom:4px solid #456a54; display:flex; justify-content:space-around; align-items:end; font-size:34px; padding-bottom:7px; }.shelf span { filter:drop-shadow(2px 3px 1px #76976b); }
+.machine-controls { display:flex; align-items:center; justify-content:space-between; padding:17px 5px; }.screen { color:#d4ef91; background:#294438; padding:8px 10px; border-radius:5px; font:700 10px monospace; }.keypad { color:#365b4c; line-height:1.1; font-size:18px; letter-spacing:3px; }
+.spark { position:absolute; z-index:2; color:#8eac32; font-size:27px; }.spark-one { top:35px; left:18%; }.spark-two { right:13%; bottom:42px; font-size:17px; }
+.results { padding:38px 0 25px; border-top:1px solid var(--line); }.results-heading { display:flex; align-items:end; justify-content:space-between; margin-bottom:23px; }.results-heading h2 { font-size:36px; }.count-badge { color:var(--green); border:1px solid #bed18d; border-radius:99px; padding:8px 13px; font-size:12px; font-weight:700; }
+.inventory-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }.item-card { min-width:0; min-height:190px; padding:17px; position:relative; border:1px solid var(--line); border-radius:16px; background:#fff; overflow:hidden; }.item-emoji { width:100%; height:76px; display:grid; place-items:center; border-radius:11px; background:#f0f5e5; font-size:44px; overflow:hidden; }.item-image { display:block; width:auto; max-width:100%; height:auto; max-height:100%; object-fit:contain; mix-blend-mode:multiply; }.item-card h3 { margin:14px 0 5px; font:700 14px "Space Grotesk"; overflow-wrap:anywhere; }.item-meta { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:11px; }.stock { color:#68962c; font-weight:700; white-space:nowrap; }.stock.low { color:#c1812e; }.stock.out { color:#ba5148; }.demo-note { color:#9aa39d; font-size:11px; margin:19px 0 0; text-align:center; }
+footer { color:#9ca59e; display:flex; justify-content:space-between; font-size:11px; padding-top:20px; }
+@media (max-width:760px) { .page-shell { padding:22px 20px; }.status-pill { display:none; }.hero { grid-template-columns:1fr; min-height:0; padding:68px 0 45px; gap:25px; }.machine-illustration { height:300px; order:-1; transform:scale(.75); margin:-40px 0 -45px; }.hero-copy { text-align:center; }.hero-text,.machine-form { margin-left:auto; margin-right:auto; }.input-row { flex-direction:column; }.input-row button { height:49px; justify-content:center; }.results-heading h2 { font-size:29px; }.inventory-grid { grid-template-columns:repeat(2,1fr); }.item-card { min-height:175px; padding:12px; } footer { margin-top:35px; } }

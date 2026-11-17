@@ -1,0 +1,20 @@
+package com.google.android.gms.measurement.internal;
+
+import com.google.android.gms.internal.measurement.X6;
+
+/* compiled from: r8-map-id-2cb8faa7e5824c5a688f124f245fcb26eb4dbad5921f75c40cd1c2aa7fbaa52c */
+/* loaded from: classes.dex */
+final /* synthetic */ class P implements N {
+
+    /* renamed from: a, reason: collision with root package name */
+    static final /* synthetic */ P f12526a = new P();
+
+    private /* synthetic */ P() {
+    }
+
+    @Override // com.google.android.gms.measurement.internal.N
+    public final /* synthetic */ Object a() {
+        C1146c2 c1146c2 = AbstractC1154d2.f12828b;
+        return Boolean.valueOf(X6.d());
+    }
+}

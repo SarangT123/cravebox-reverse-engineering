@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Check vending machine inventory" />
+    <title>Cravebox — Machine Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Cravebox home">
+          <span class="brand-mark">C</span>
+          <span>crave<span>box</span></span>
+        </a>
+        <span class="status-pill"><i></i> Inventory checker</span>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">VENDING, SIMPLIFIED</p>
+          <h1>What’s inside<br /><em>your machine?</em></h1>
+          <p class="hero-text">Enter the machine number to see what snacks and drinks are currently available.</p>
+
+          <form id="machine-form" class="machine-form" novalidate>
+            <label for="machine-number">Machine number</label>
+            <div class="input-row">
+              <div class="input-wrap">
+                <span class="input-icon">#</span>
+                <input id="machine-number" name="machine-number" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="e.g. 123456" aria-describedby="form-help" />
+              </div>
+              <button type="submit" id="check-button"><span>Check machine</span><strong>→</strong></button>
+            </div>
+            <p id="form-help" class="form-help">Use the 6-digit number shown on the vending machine.</p>
+            <p id="form-error" class="form-error" role="alert"></p>
+          </form>
+        </div>
+
+        <div class="machine-illustration" aria-hidden="true">
+          <div class="spark spark-one">✦</div>
+          <div class="spark spark-two">✦</div>
+          <div class="machine-glow"></div>
+          <div class="vending-machine">
+            <div class="machine-top"><span>CRAVEBOX</span><b>●</b></div>
+            <div class="machine-window">
+              <div class="shelf shelf-one"><span>🥤</span><span>🍫</span><span>🥨</span></div>
+              <div class="shelf shelf-two"><span>🍪</span><span>🧃</span><span>🍿</span></div>
+              <div class="shelf shelf-three"><span>🥜</span><span>🍬</span><span>🥤</span></div>
+            </div>
+            <div class="machine-controls"><div class="screen">READY</div><div class="keypad">● ●<br />● ●</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <div class="results-heading">
+          <div><p class="eyebrow">MACHINE <span id="result-machine-number"></span></p><h2>Available items</h2></div>
+          <span id="item-count" class="count-badge"></span>
+        </div>
+        <div id="inventory-grid" class="inventory-grid"></div>
+        <p class="demo-note">Demo inventory — connect your API to show live stock.</p>
+      </section>
+
+      <footer><span>© 2026 Cravebox</span><span>Find your next craving.</span></footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" id="favicon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="Vend.live" content="Vend.live" />
+  <meta name="google" content="notranslate" />
+  <meta name="description" content="A Smart Vending App" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-title" content="Vendekin" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <!-- <meta name="apple-itunes-app" content="app-id=1321267183, app-clip-bundle-id=com.vendekin.Clip, app-clip-display=card"> -->
+
+  <link rel="apple-touch-icon" sizes="192x192" href="/logo192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="/logo512.png" />
+  <title>Vendekin</title>
+  <script>
+    window.process = { env: {} };
+    // before React is loaded
+    if (typeof window.__REACT_DEVTOOLS_GLOBAL_HOOK__ === "object" && window.location.hostname !== "localhost") {
+      window.__REACT_DEVTOOLS_GLOBAL_HOOK__.inject = function () {};
+    }
+
+    window.onerror = function (msg, url, line, col, error) {
+      if (
+        msg === "SyntaxError" &&
+        error === "Unexpected token '<'" &&
+        !window.location.hash
+      ) {
+        window.location = window.location + "#refresh";
+        window.location.reload();
+      }
+    };
+  </script>
+  <script type="module" crossorigin src="/assets/index-C2aEjLt1.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-payments-CRzNNW4U.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-ui-SiP8nvhR.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-firebase-B3ujo8GD.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-sdk-CKndoktM.js">
+  <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
+  <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
+</head>
+
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+  <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
+  <script nomodule crossorigin id="vite-legacy-polyfill" src="/assets/polyfills-legacy-zZ1_fXyH.js"></script>
+  <script nomodule crossorigin id="vite-legacy-entry" data-src="/assets/index-legacy-Q4B8G9hx.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
+</body>
+
+</html>

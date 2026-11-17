@@ -1,0 +1,11 @@
+package B2;
+
+/* compiled from: r8-map-id-2cb8faa7e5824c5a688f124f245fcb26eb4dbad5921f75c40cd1c2aa7fbaa52c */
+/* loaded from: classes.dex */
+public abstract class n {
+    public static void a(Object obj, Class cls) {
+        if (obj == null) {
+            throw new IllegalStateException(String.valueOf(cls.getCanonicalName()).concat(" must be set"));
+        }
+    }
+}
