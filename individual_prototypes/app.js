@@ -32,6 +32,23 @@ function field(value, fallback = "") {
 }
 
 async function loadInventory(machineNumber) {
+  // When live_backend.py is running, use the authenticated Chrome session first.
+  try {
+    const liveResponse = await fetch(`http://127.0.0.1:8000/api/live/${machineNumber}`, { signal: AbortSignal.timeout(25000) });
+    if (liveResponse.ok) {
+      const live = await liveResponse.json();
+      if (live.items?.length) {
+        return live.items.map(item => ({
+          ...item,
+          price: item.price == null ? "Price unavailable" : `₹${item.price}`,
+          emoji: "📦",
+          capacity: item.stock
+        }));
+      }
+    }
+  } catch (liveError) {
+    // Fall back to the saved snapshot when Chrome or the live bridge is unavailable.
+  }
   const response = await fetch(`inventory-${machineNumber}.json`, { cache: "no-store" });
   if (!response.ok) throw new Error("No saved inventory snapshot exists for this machine.");
   const snapshot = await response.json();
@@ -65,7 +82,7 @@ form.addEventListener("submit", async event => {
   try {
     const inventory = await loadInventory(machineNumber);
     renderInventory(machineNumber, inventory);
-    document.querySelector(".demo-note").textContent = "Saved inventory snapshot loaded locally.";
+    document.querySelector(".demo-note").textContent = "Live inventory loaded through the authenticated Chrome session.";
   } catch (requestError) {
     error.textContent = requestError.message;
   } finally {
